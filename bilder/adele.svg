@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><radialGradient id="hud" cx=".42" cy=".35" r=".75"><stop offset="0" stop-color="#ffe27a"/><stop offset=".7" stop-color="#ffca3a"/><stop offset="1" stop-color="#f2ad1f"/></radialGradient><linearGradient id="haarA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0c879"/><stop offset="1" stop-color="#c98f45"/></linearGradient></defs><path d="M12.5 46C6 31 10.5 8 32 7.5 53.5 8 58 31 51.5 46c-3.5 2.6-7 2-8.5-.6V31H21v14.4c-1.5 2.6-5 3.2-8.5.6z" fill="url(#haarA)"/>
+   <path d="M7 64C7 51 18 45.5 32 45.5S57 51 57 64z" fill="#1f1d24"/><path d="M21 49.5c3.5 3.6 7 5 11 5s7.5-1.4 11-5c-3.4-2.6-7-4-11-4s-7.6 1.4-11 4z" fill="#eaa51c"/>
+   <path d="M27 36h10v10.5c-3 2-7 2-10 0z" fill="#eaa51c"/><ellipse cx="32" cy="27" rx="13" ry="15" fill="url(#hud)"/><circle cx="19.3" cy="28.5" r="2.4" fill="#f3b52a"/><circle cx="44.7" cy="28.5" r="2.4" fill="#f3b52a"/>
+   <path d="M18.6 27.5C18 15 25 10 33 10c8.5 0 13.6 6 12.6 17.5-2.8-6.4-7.2-10.6-13.6-11.2-5.6.4-9.6 4-13.4 11.2z" fill="url(#haarA)"/>
+   <path d="M24 15.5c3-2.4 7-3.4 11-2.6" fill="none" stroke="#fbe3ae" stroke-width="1.2" stroke-linecap="round"/>
+   <ellipse cx="27" cy="27.5" rx="1.6" ry="2.2" fill="#2a1a10"/><ellipse cx="37" cy="27.5" rx="1.6" ry="2.2" fill="#2a1a10"/><circle cx="27.5" cy="26.7" r=".5" fill="#fff"/><circle cx="37.5" cy="26.7" r=".5" fill="#fff"/>
+   <path d="M25.5 26.4 23.2 25M38.5 26.4l2.3-1.4" stroke="#1a1010" stroke-width="1.1" stroke-linecap="round"/>
+   <path d="M25.2 24.6q1.8-1.2 3.6 0M35.2 24.6q1.8-1.2 3.6 0" fill="none" stroke="#1a1010" stroke-width=".9" stroke-linecap="round"/>
+   <circle cx="24.5" cy="32" r="2.4" fill="#ff8a65" opacity=".28"/><circle cx="39.5" cy="32" r="2.4" fill="#ff8a65" opacity=".28"/><path d="M28.6 33.4q3.4 3.4 6.8 0-3.4 1.1-6.8 0z" fill="#d23b45" stroke="#d23b45" stroke-width="1" stroke-linejoin="round"/></svg>
