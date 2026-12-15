@@ -455,6 +455,34 @@ h1 { margin: 0; letter-spacing: -0.02em; }
 }
 .knapp:active { transform: scale(0.98); }
 
+/* ---------- Passord ---------- */
+
+.passord {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 340px;
+  margin: 18vh auto 0;
+  text-align: center;
+  text-shadow: var(--tekstskygge);
+}
+.passord h1 { font-size: 2rem; margin-bottom: 8px; }
+.passord label { font-weight: 600; }
+.passord input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  background: var(--tekst);
+  color: var(--blekk);
+  font: inherit;
+  font-size: 1.1rem; /* ≥16px hindrer zoom på iPhone */
+  text-align: center;
+}
+.passord input:focus-visible { outline: 3px solid #ffd27a; outline-offset: 2px; }
+.passord-feil { min-height: 1.45em; margin: 0; color: #ffd27a; font-weight: 600; }
+.passord .knapp { border: 0; font: inherit; font-weight: 700; cursor: pointer; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }

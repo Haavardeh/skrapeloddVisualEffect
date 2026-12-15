@@ -618,8 +618,51 @@ function lagSkrapefelt(canvas, ruter, vedNyRute, naarFerdig) {
   return { avslor };
 }
 
+// ---------- Passord ----------
+// Enkel sperre så ikke tilfeldige besøkende kommer inn. Ikke ekte sikkerhet:
+// passordet står her i kildekoden. Låses opp én gang per enhet.
+
+const PASSORD = 'julegave2026';
+const OPPLAST_NOKKEL = 'opplevelsesflax-opplast';
+
+function erOpplast() {
+  try { return localStorage.getItem(OPPLAST_NOKKEL) === '1'; } catch { return false; }
+}
+
+function visPassord() {
+  document.title = MERKENAVN;
+  app.innerHTML = `
+    <form class="passord" id="passordskjema" novalidate>
+      <h1>${MERKENAVN}</h1>
+      <label for="passordfelt">Skriv inn passordet</label>
+      <input id="passordfelt" type="password" autocomplete="off" autocapitalize="off"
+             spellcheck="false" aria-describedby="passordfeil" required>
+      <p class="passord-feil" id="passordfeil" role="alert"></p>
+      <button class="knapp" type="submit">Lås opp</button>
+    </form>
+  `;
+  const felt = document.getElementById('passordfelt');
+  const feil = document.getElementById('passordfeil');
+  felt.focus();
+  document.getElementById('passordskjema').addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (felt.value.trim().toLowerCase() === PASSORD) {
+      try { localStorage.setItem(OPPLAST_NOKKEL, '1'); } catch { /* privat modus: spør igjen neste gang */ }
+      start();
+    } else {
+      feil.textContent = 'Feil passord – prøv igjen.';
+      felt.select();
+    }
+  });
+}
+
 // ---------- Start ----------
 
-window.addEventListener('hashchange', rute);
-rute();
-finnFotoer();
+function start() {
+  window.addEventListener('hashchange', rute);
+  rute();
+  finnFotoer();
+}
+
+if (erOpplast()) start();
+else visPassord();
