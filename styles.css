@@ -455,6 +455,31 @@ h1 { margin: 0; letter-spacing: -0.02em; }
 }
 .knapp:active { transform: scale(0.98); }
 
+/* ---------- Bildekreditering ---------- */
+
+.kreditering {
+  max-width: 480px;
+  margin: 24px auto 0;
+  color: var(--dempet);
+  font-size: 0.85rem;
+  text-align: left;
+  text-shadow: var(--tekstskygge);
+}
+.kreditering summary {
+  width: max-content;
+  margin: 0 auto;
+  padding: 8px 12px;
+  cursor: pointer;
+  list-style: none;
+  text-decoration: underline;
+}
+.kreditering summary::-webkit-details-marker { display: none; }
+.kreditering summary:focus-visible { outline: 3px solid #ffd27a; outline-offset: 2px; border-radius: 6px; }
+.kreditering ul { margin: 8px 0 0; padding-left: 20px; }
+.kreditering li { margin-bottom: 4px; overflow-wrap: anywhere; }
+.kreditering p { margin: 8px 0 0; }
+.kreditering a { color: var(--tekst); }
+
 /* ---------- Passord ---------- */
 
 .passord {

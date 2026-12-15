@@ -206,6 +206,40 @@ function symbolITekst(nokkel) {
   return s.egennavn ? s.navn : s.navn.toLowerCase();
 }
 
+// ---------- Bildekreditering ----------
+// CC BY-lisensene krever at fotografen krediteres der fotoene vises (se bilder/KREDITERING.md).
+// Lenken vises først når et lodd med foto er skrapet, så navnene ikke avslører noe på forhånd.
+
+const CC_BY_2 = { navn: 'CC BY 2.0', url: 'https://creativecommons.org/licenses/by/2.0/' };
+const CC_BY_4 = { navn: 'CC BY 4.0', url: 'https://creativecommons.org/licenses/by/4.0/' };
+
+const KREDITERING = {
+  harry: { fotograf: 'Raph_PH', lisens: CC_BY_2, kilde: 'https://commons.wikimedia.org/wiki/File:HarryStylesWembley170623_(65_of_93)_(52982678051)_(cropped_2).jpg' },
+  adele: { fotograf: 'Marc E.', lisens: CC_BY_2, kilde: 'https://commons.wikimedia.org/wiki/File:Adele_2016.jpg' },
+  billie: { fotograf: 'Raph_PH', lisens: CC_BY_4, kilde: 'https://commons.wikimedia.org/wiki/File:BillieEilishO2140725-39_-_54665577407_(cropped).jpg' },
+  michael: { fotograf: 'Matthew Rolston, distribuert av Epic Records', lisens: null, kilde: 'https://commons.wikimedia.org/wiki/File:Michael_Jackson_1983_(3x4_cropped)_(contrast).jpg' },
+};
+
+// Kreditering for fotoene på de gitte loddene, eller tom streng hvis ingen har foto.
+function krediteringHtml(lodd) {
+  const nokler = [...new Set(lodd.flatMap((l) => l.felter))].filter((n) => KREDITERING[n]);
+  if (!nokler.length) return '';
+  const linjer = nokler.map((n) => {
+    const k = KREDITERING[n];
+    const lisens = k.lisens
+      ? `<a href="${k.lisens.url}" target="_blank" rel="noopener">${k.lisens.navn}</a>`
+      : 'offentlig eiendom';
+    return `<li>${SYMBOLER[n].navn}: foto av ${k.fotograf}, ${lisens},
+      <a href="${k.kilde}" target="_blank" rel="noopener">Wikimedia Commons</a></li>`;
+  }).join('');
+  return `
+    <details class="kreditering">
+      <summary>ⓘ Bildekreditering</summary>
+      <ul>${linjer}</ul>
+      <p>Fotoene er beskåret og skalert ned.</p>
+    </details>`;
+}
+
 function loddNummer(l) {
   return `Nr. ${String(LODD.indexOf(l) + 1).padStart(4, '0')}`;
 }
@@ -334,6 +368,7 @@ function visOversikt() {
         </section>` : ''}
     </div>
     ${antallSkrapet > 0 ? '<button class="lenkeknapp" id="nullstill" type="button">Nullstill alle</button>' : ''}
+    ${krediteringHtml(skrapede)}
   `;
 
   document.getElementById('nullstill')?.addEventListener('click', () => {
@@ -382,6 +417,7 @@ function visLodd(l) {
     <div class="handling" id="handling" ${skrapet ? '' : 'hidden'}>
       <p class="resultat" aria-live="polite">${resultat}</p>
       <a class="knapp" href="#/">Tilbake til oversikten</a>
+      ${krediteringHtml([l])}
     </div>
   `;
 

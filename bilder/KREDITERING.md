@@ -11,6 +11,8 @@ Alle fire er beskåret til kvadrat rundt ansiktet og skalert ned til 360 × 360 
 | `michael-jackson.jpg` | Matthew Rolston, distribuert av Epic Records | Offentlig eiendom (public domain) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Michael_Jackson_1983_(3x4_cropped)_(contrast).jpg) |
 
 CC BY-lisensene krever at fotografen krediteres der bildene vises. Appen viser derfor
-en kort kreditering nederst på bordet.
+en «ⓘ Bildekreditering»-lenke (`KREDITERING` i `app.js`) under resultatet på loddet med
+fotoene, og nederst på oversikten når det loddet er skrapet. Den vises ikke før, så
+artistnavnene ikke avslører loddet.
 
 De tegnede SVG-avatarene (`harry-styles.svg` osv.) brukes automatisk hvis et foto mangler.
